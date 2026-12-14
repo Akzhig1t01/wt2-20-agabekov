@@ -82,5 +82,33 @@
       "moreSessionsCanMiss": 4
     },
     "createdAt": "2026-12-14T07:21:28.960Z"
+  },
+  {
+    "id": "91c4495d-e5a6-49f7-b101-b3987aa38f50",
+    "input": {
+      "totalSessions": 20,
+      "attendedSessions": 16,
+      "excusedAbsences": 2
+    },
+    "result": {
+      "attendancePercentage": 88.88888888888889,
+      "status": "eligible",
+      "moreSessionsCanMiss": 4
+    },
+    "createdAt": "2026-12-14T13:20:15.617Z"
+  },
+  {
+    "id": "b23d8fc0-dbd9-4fd3-8599-b4ace2119ca1",
+    "input": {
+      "totalSessions": 20,
+      "attendedSessions": 16,
+      "excusedAbsences": 3
+    },
+    "result": {
+      "attendancePercentage": 94.11764705882352,
+      "status": "eligible",
+      "moreSessionsCanMiss": 5
+    },
+    "createdAt": "2026-12-14T13:48:49.706Z"
   }
 ]

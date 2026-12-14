@@ -3,6 +3,7 @@
 **Course:** Web Technologies 2 (Back End)  
 **Assignment:** A1 — Server-Side Programming with Node.js  
 **Variant:** 20
+**Link:** https://github.com/Akzhig1t01/wt2-20-agabekov
 
 ## Project Description
 
