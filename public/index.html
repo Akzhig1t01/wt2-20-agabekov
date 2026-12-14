@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculate student attendance and eligibility.">
+  <title>Student Attendance Calculator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Student Clubs</a>
+    <nav aria-label="Main navigation">
+      <a href="/">Calculator</a>
+      <a href="/history">History</a>
+      <a href="/about">About</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">WEB TECHNOLOGIES 2 · VARIANT 20</p>
+      <h1>Student Attendance Calculator</h1>
+      <p class="muted">Check your attendance percentage and see whether you meet the attendance requirement.</p>
+    </section>
+
+    <section class="card">
+      <h2>Enter attendance details</h2>
+      <form action="/calculate" method="POST" id="attendance-form">
+        <div class="form-field">
+          <label for="totalSessions">Total sessions</label>
+          <input id="totalSessions" name="totalSessions" type="number" min="1" step="1" required inputmode="numeric" placeholder="Example: 20">
+          <small>The total number of sessions held.</small>
+        </div>
+
+        <div class="form-field">
+          <label for="attendedSessions">Attended sessions</label>
+          <input id="attendedSessions" name="attendedSessions" type="number" min="0" step="1" required inputmode="numeric" placeholder="Example: 16">
+          <small>Cannot be greater than total sessions.</small>
+        </div>
+
+        <div class="form-field">
+          <label for="excusedAbsences">Excused absences</label>
+          <input id="excusedAbsences" name="excusedAbsences" type="number" min="0" step="1" required inputmode="numeric" placeholder="Example: 2">
+          <small>Excused sessions are excluded from the attendance denominator in this implementation.</small>
+        </div>
+
+        <button class="button" type="submit">Calculate attendance</button>
+      </form>
+    </section>
+
+    <p class="note">Attendance requirement: at least 70%. A result below 75% is marked as at risk.</p>
+  </main>
+
+  <footer class="site-footer">
+    <span>Student Clubs and Attendance · Variant 20</span>
+    <span>{{STUDENT_NAME}} · Student ID: {{STUDENT_ID}}</span>
+  </footer>
+
+  <script>
+    const totalInput = document.querySelector("#totalSessions");
+    const attendedInput = document.querySelector("#attendedSessions");
+    const excusedInput = document.querySelector("#excusedAbsences");
+    const form = document.querySelector("#attendance-form");
+
+    function updateLimits() {
+      const total = Number(totalInput.value);
+      const attended = Number(attendedInput.value);
+
+      if (totalInput.value !== "" && Number.isInteger(total) && total >= 1) {
+        attendedInput.max = String(total);
+        if (attendedInput.value !== "" && Number.isInteger(attended)) {
+          excusedInput.max = String(Math.max(0, Math.min(total - attended, total - 1)));
+        } else {
+          excusedInput.removeAttribute("max");
+        }
+      } else {
+        attendedInput.removeAttribute("max");
+        excusedInput.removeAttribute("max");
+      }
+    }
+
+    totalInput.addEventListener("input", updateLimits);
+    attendedInput.addEventListener("input", updateLimits);
+
+    form.addEventListener("submit", (event) => {
+      updateLimits();
+      const total = Number(totalInput.value);
+      const attended = Number(attendedInput.value);
+      const excused = Number(excusedInput.value);
+
+      if (totalInput.value !== "" && attendedInput.value !== "" && excusedInput.value !== "") {
+        if (attended > total) {
+          attendedInput.setCustomValidity("Attended sessions cannot exceed total sessions.");
+        } else {
+          attendedInput.setCustomValidity("");
+        }
+
+        if (attended + excused > total || total - excused < 1) {
+          excusedInput.setCustomValidity("Attended sessions and excused absences must leave at least one counted session.");
+        } else {
+          excusedInput.setCustomValidity("");
+        }
+      }
+
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        form.reportValidity();
+      }
+    });
+
+    [totalInput, attendedInput, excusedInput].forEach((input) => {
+      input.addEventListener("input", () => input.setCustomValidity(""));
+    });
+  </script>
+</body>
+</html>
