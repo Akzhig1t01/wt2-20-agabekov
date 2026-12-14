@@ -1,0 +1,12 @@
+{
+  "name": "wt2-20-agabekov",
+  "version": "1.0.0",
+  "description": "Student Clubs and Attendance - Web Technologies 2 A1",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {}
+}
