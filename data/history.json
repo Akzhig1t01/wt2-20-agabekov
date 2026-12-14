@@ -1,0 +1,86 @@
+[
+  {
+    "id": "70c3f05f-ad66-4a68-bf4f-35688f31eab7",
+    "input": {
+      "totalSessions": 20,
+      "attendedSessions": 16,
+      "excusedAbsences": 2
+    },
+    "result": {
+      "attendancePercentage": 88.88888888888889,
+      "status": "eligible",
+      "moreSessionsCanMiss": 4
+    },
+    "createdAt": "2026-12-14T07:10:41.015Z"
+  },
+  {
+    "id": "bd484798-ab57-4f0f-b5ac-7b1f9c81552a",
+    "input": {
+      "totalSessions": 20,
+      "attendedSessions": 16,
+      "excusedAbsences": 2
+    },
+    "result": {
+      "attendancePercentage": 88.88888888888889,
+      "status": "eligible",
+      "moreSessionsCanMiss": 4
+    },
+    "createdAt": "2026-12-14T07:10:56.483Z"
+  },
+  {
+    "id": "cbf68621-48a2-4284-8fcc-05afdf00e9cc",
+    "input": {
+      "totalSessions": 20,
+      "attendedSessions": 5,
+      "excusedAbsences": 2
+    },
+    "result": {
+      "attendancePercentage": 27.77777777777778,
+      "status": "not eligible",
+      "moreSessionsCanMiss": 0
+    },
+    "createdAt": "2026-12-14T07:12:54.799Z"
+  },
+  {
+    "id": "186c8dde-4265-4f73-a563-36619c4011e2",
+    "input": {
+      "totalSessions": 1,
+      "attendedSessions": 1,
+      "excusedAbsences": 0
+    },
+    "result": {
+      "attendancePercentage": 100,
+      "status": "eligible",
+      "moreSessionsCanMiss": 0
+    },
+    "createdAt": "2026-12-14T07:14:18.387Z"
+  },
+  {
+    "id": "00b8b308-d923-45d1-9c10-5ce79fd1b60b",
+    "input": {
+      "totalSessions": 20,
+      "attendedSessions": 19,
+      "excusedAbsences": 1
+    },
+    "result": {
+      "attendancePercentage": 100,
+      "status": "eligible",
+      "moreSessionsCanMiss": 8
+    },
+    "createdAt": "2026-12-14T07:14:42.437Z"
+  },
+  {
+    "id": "56644206-41c7-4c0c-94b7-5058c339f4f7",
+    "input": {
+      "totalSessions": 20,
+      "attendedSessions": 16,
+      "excusedAbsences": 2
+    },
+    "result": {
+      "attendancePercentage": 88.88888888888889,
+      "status": "eligible",
+      "moreSessionsCanMiss": 4
+    },
+    "createdAt": "2026-12-14T07:21:28.960Z"
+  }
+]
