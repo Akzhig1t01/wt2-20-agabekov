@@ -1,0 +1,15 @@
+<%- include('../partials/header', { title }) %>
+<p><%= club.category %></p>
+<h1><%= club.name %></h1>
+<p class="page-text"><%= club.description %></p>
+<dl class="details">
+  <div><dt>Meeting day</dt><dd><%= club.meetingDay %></dd></div>
+  <div><dt>Room</dt><dd><%= club.room %></dd></div>
+  <div><dt>Maximum participants</dt><dd><%= club.maxMembers %></dd></div>
+</dl>
+<div class="actions">
+  <a href="/clubs/<%= club.id %>/edit">Edit</a>
+  <form action="/clubs/<%= club.id %>/delete" method="POST"><button class="button" type="submit">Delete</button></form>
+  <a href="/clubs">Back to clubs</a>
+</div>
+<%- include('../partials/footer') %>

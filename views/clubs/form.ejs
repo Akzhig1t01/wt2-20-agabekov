@@ -1,0 +1,59 @@
+
+<%- include('../partials/header', { title }) %>
+<h1><%= heading %></h1>
+
+<% if (Object.keys(errors).length) { %>
+  <p>Please check these fields:</p>
+  <ul class="error-list">
+    <% Object.values(errors).forEach((message) => { %>
+      <li><%= message %></li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<form action="<%= action %>" method="POST">
+  <div class="form-field">
+    <label for="name">Club name</label>
+    <input id="name" name="name" maxlength="60" required value="<%= values.name || '' %>">
+  </div>
+
+  <div class="form-field">
+    <label for="category">Category</label>
+    <select id="category" name="category" required>
+      <option value="">Choose category</option>
+      <% ['Technology','Science','Arts','Sports','Volunteering','Other'].forEach((item) => { %>
+        <option value="<%= item %>" <%= values.category === item ? 'selected' : '' %>><%= item %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div class="form-field">
+    <label for="description">Description</label>
+    <textarea id="description" name="description" minlength="10" maxlength="500" required><%= values.description || '' %></textarea>
+  </div>
+
+  <div class="form-field">
+    <label for="meetingDay">Meeting day</label>
+    <select id="meetingDay" name="meetingDay" required>
+      <option value="">Choose day</option>
+      <% ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].forEach((item) => { %>
+        <option value="<%= item %>" <%= values.meetingDay === item ? 'selected' : '' %>><%= item %></option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div class="form-field">
+    <label for="room">Room</label>
+    <input id="room" name="room" maxlength="30" required value="<%= values.room || '' %>">
+  </div>
+
+  <div class="form-field">
+    <label for="maxMembers">Maximum participants</label>
+    <input id="maxMembers" name="maxMembers" type="number" min="1" max="500" step="1" required value="<%= values.maxMembers ?? '' %>">
+  </div>
+
+  <button class="button" type="submit">Save club</button>
+  <a href="/clubs">Cancel</a>
+</form>
+
+<%- include('../partials/footer') %>

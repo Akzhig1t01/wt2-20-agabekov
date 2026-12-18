@@ -1,0 +1,33 @@
+<%- include('../partials/header', { title }) %>
+<h1>Student clubs</h1>
+<p class="intro-text">Browse clubs and find a group that interests you.</p>
+<p><a href="/clubs/new">Add a club</a></p>
+<% if (message) { %><p><%= message %></p><% } %>
+<form class="filter-form" action="/clubs" method="GET">
+  <input name="q" placeholder="Search clubs" value="<%= filters.q %>">
+  <select name="category">
+    <option value="">All categories</option>
+    <% ['Technology','Science','Arts','Sports','Volunteering','Other'].forEach((category) => { %>
+      <option value="<%= category %>" <%= filters.category === category ? 'selected' : '' %>><%= category %></option>
+    <% }) %>
+  </select>
+  <select name="sort">
+    <option value="name" <%= filters.sort === 'name' ? 'selected' : '' %>>Name</option>
+    <option value="maxMembers" <%= filters.sort === 'maxMembers' ? 'selected' : '' %>>Maximum participants</option>
+  </select>
+  <select name="order">
+    <option value="asc" <%= filters.order === 'asc' ? 'selected' : '' %>>Ascending</option>
+    <option value="desc" <%= filters.order === 'desc' ? 'selected' : '' %>>Descending</option>
+  </select>
+  <button class="button" type="submit">Apply</button>
+</form>
+<% clubs.forEach((club) => { %>
+  <section class="club-card">
+    <p><%= club.category %></p>
+    <h2><a href="/clubs/<%= club.id %>"><%= club.name %></a></h2>
+    <p><%= club.description %></p>
+    <p><%= club.meetingDay %> · <%= club.room %> · Up to <%= club.maxMembers %> people</p>
+  </section>
+<% }) %>
+<% if (!clubs.length) { %><p class="empty-state">No clubs found.</p><% } %>
+<%- include('../partials/footer') %>
