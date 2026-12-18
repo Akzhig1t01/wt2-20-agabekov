@@ -1,173 +1,223 @@
 # Student Clubs and Attendance
 
 **Course:** Web Technologies 2 (Back End)  
-**Assignment:** A1 — Server-Side Programming with Node.js  
-**Variant:** 20
-**Link:** https://github.com/Akzhig1t01/wt2-20-agabekov
+**Assignment:** A2 — Express, MVC and CRUD  
+**Variant:** 20  
+**Student:** Akzhigit  
+**Student ID:** 252301  
+**Repository:** https://github.com/Akzhig1t01/wt2-20-agabekov
 
 ## Project Description
 
-Student Clubs and Attendance is a small web application. It calculates student attendance and checks attendance status.
+Student Clubs and Attendance is a web application for managing student clubs and checking attendance.
 
-The user enters:
-- Total sessions
-- Attended sessions
-- Excused absences
-
-The application validates the input, calculates the attendance result, and saves successful calculations in a JSON file.
+The application was first created for A1 using Node.js. In A2, it was extended with Express, EJS and the MVC structure.
 
 ## Main Features
 
-- Attendance percentage calculation
-- Attendance status: Eligible, At risk, or Not eligible
-- Calculation of how many more sessions can be missed
-- Server-side input validation
-- HTML form and result page
-- JSON API
-- Calculation history stored in a JSON file
+- View all student clubs
+- Create, edit and delete clubs
+- Search clubs by text
+- Filter clubs by category
+- Sort clubs by name or maximum members
+- View club information
+- JSON API for clubs
+- Server-side form validation
+- Attendance calculator
+- Calculation history
+- CSV export
 - Request logging
-- CSV export of calculation history
 - Automated tests
-
-## Attendance Calculation
-
-This implementation does not count excused absences as missed sessions.
-
-```text
-countableSessions = totalSessions - excusedAbsences
-attendancePercentage = attendedSessions / countableSessions * 100
-```
-
-The status is:
-
-- **Eligible:** 75% or higher
-- **At risk:** 70% or higher, but below 75%
-- **Not eligible:** below 70%
-
-The application also calculates the maximum number of additional sessions that can be missed while keeping attendance at or above 70%.
 
 ## Technologies
 
-- Node.js built-in HTTP module
-- JavaScript
-- HTML
-- CSS
-- JSON file storage
-- Node.js test runner (`node:test`)
-
-No Express or runtime packages are used.
-
-## Requirements
-
 - Node.js
-- npm
+- Express 5
+- EJS
+- JavaScript
+- HTML and CSS
+- JSON file storage
+- node:test
+- Supertest
 
-## Installation and Run
+## Installation
 
-Install the project packages:
+Install the packages:
 
 ```bash
 npm install
 ```
 
-Run the tests:
-
-```bash
-npm test
-```
-
-Start the server:
+Start the application:
 
 ```bash
 npm start
 ```
 
-For development with automatic restart:
+For development:
 
 ```bash
 npm run dev
 ```
 
-Open the application in a browser:
+Open the application:
 
 ```text
 http://localhost:3000
 ```
 
-The server uses port `3000` by default. The port can be changed with the `PORT` environment variable.
+## Tests
+
+Run all tests:
+
+```bash
+npm test
+```
+
+The project uses Node.js test runner and Supertest.
+
+Tests cover the attendance calculator, input validation, club search, sorting, API responses, CRUD operations and error handling.
 
 ## Project Structure
 
 ```text
+app.js
 server.js
+controllers/
+  calculator.controller.js
+  clubs.controller.js
+  history.controller.js
+middlewares/
+  error-handler.js
+  load-item.js
+  logger.js
+  not-found.js
+  validate.js
+models/
+  clubs.repository.js
+routes/
+  api.routes.js
+  calculator.routes.js
+  clubs.routes.js
+  history.routes.js
+  pages.routes.js
+services/
+  club-schema.js
+  clubs.service.js
+data/
+  clubs.json
+  history.json
+views/
+  clubs/
+  partials/
+  about.ejs
+  calculator.ejs
+  error.ejs
+  home.ejs
 lib/
   calculator.js
   validate.js
   storage.js
   http-utils.js
 public/
-  index.html
   style.css
 tests/
+  a2.test.js
   calculator.test.js
   validate.test.js
-data/
-  history.json
+screenshots/
 ```
 
-## API Endpoints
+## Club Information
 
-| Method | Endpoint | Description | Success response |
-|---|---|---|---|
-| GET | `/` | Opens the attendance form | 200 HTML |
-| GET | `/style.css` | Loads the page styles | 200 CSS |
-| POST | `/calculate` | Calculates attendance from the form | 200 HTML |
-| GET | `/api/calculate?totalSessions=20&attendedSessions=16&excusedAbsences=2` | Calculates attendance and returns JSON | 200 JSON |
-| GET | `/api/history` | Returns the latest 20 calculations | 200 JSON |
-| GET | `/api/history?limit=5` | Returns the latest 5 calculations | 200 JSON |
-| DELETE | `/api/history` | Clears the calculation history | 204 No Content |
-| GET | `/about` | Shows project and student information | 200 HTML |
-| GET | `/history` | Shows the latest 10 calculations | 200 HTML |
-| GET | `/api/history.csv` | Downloads the calculation history as CSV | 200 CSV |
+Each club contains:
 
-The API returns `400` for invalid input, `404` for an unknown route, `405` for a wrong HTTP method, and `413` when the form body is larger than 10 KB. Internal server errors return `500`.
+- Name
+- Category
+- Description
+- Meeting day
+- Room
+- Maximum members
 
-## Example API Request
+Club data is stored in `data/clubs.json`.
+
+Club names must be unique. The maximum number of members must be between 1 and 500.
+
+## Web Routes
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Home page |
+| GET | `/clubs` | Club list |
+| GET | `/clubs/new` | New club form |
+| POST | `/clubs` | Create a club |
+| GET | `/clubs/:id` | Club details |
+| GET | `/clubs/:id/edit` | Edit club form |
+| POST | `/clubs/:id` | Update a club |
+| POST | `/clubs/:id/delete` | Delete a club |
+| GET | `/calculator` | Attendance calculator |
+| POST | `/calculator` | Calculate attendance |
+| GET | `/history` | Calculation history |
+| GET | `/about` | About page |
+
+## JSON API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/clubs` | Get all clubs |
+| GET | `/api/clubs/:id` | Get one club |
+| GET | `/api/calculate` | Calculate attendance |
+| GET | `/api/history` | Get calculation history |
+| DELETE | `/api/history` | Clear calculation history |
+| GET | `/api/history.csv` | Export history as CSV |
+
+Club list supports query parameters:
 
 ```text
-http://localhost:3000/api/calculate?totalSessions=20&attendedSessions=16&excusedAbsences=2
+/api/clubs?q=programming
+/api/clubs?category=Technology
+/api/clubs?sort=name&order=asc
+/api/clubs?sort=maxMembers&order=desc
 ```
 
-## Data Storage
+Example attendance request:
 
-Successful calculations are saved in `data/history.json`. Each record contains an ID, the input values, the result, and the creation date.
-
-The history is kept when the server is restarted. File operations use Node.js `fs/promises`.
-
-## Tests
-
-Run all automated tests with:
-
-```bash
-npm test
+```text
+/api/calculate?totalSessions=20&attendedSessions=16&excusedAbsences=2
 ```
 
-The tests cover attendance calculations, result categories, boundary values, and input validation.
+## Attendance Calculation
+
+Excused absences are not counted as missed sessions.
+
+```text
+countableSessions = totalSessions - excusedAbsences
+
+attendancePercentage =
+attendedSessions / countableSessions * 100
+```
+
+The attendance status is:
+
+- Eligible: 75% or higher
+- At risk: 70% or higher, but below 75%
+- Not eligible: below 70%
+
+## Project Structure and Decisions
+
+The application uses MVC to separate routes, controllers, services and data access.
+
+Express handles HTTP requests. EJS is used to generate HTML pages.
+
+The club repository stores data in a JSON file. The service contains the main club rules, while middleware checks input and handles errors.
+
+The attendance calculator from A1 remains part of the application.
 
 ## Screenshots
 
-### Main Form
+A1 screenshots are available in the `screenshots` folder:
 
-![Main attendance form](screenshots/form.png)
-
-### Calculation Result
-
-![Attendance calculation result](screenshots/result.png)
-
-### Validation Error — HTTP 400
-
-![Validation error page](screenshots/validation-400.png)
-
-### API Response in Postman
-
-![API response in Postman](screenshots/api-postman.png)
+- `form.png`
+- `result.png`
+- `validation-400.png`
+- `api-postman.png`
