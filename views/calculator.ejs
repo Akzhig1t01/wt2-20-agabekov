@@ -1,0 +1,98 @@
+<%- include('partials/header', { title }) %>
+<h1>Attendance calculator</h1>
+<p class="intro-text">Enter your session details.</p>
+
+<% if (Object.keys(errors).length) { %>
+  <ul class="error-list">
+    <% Object.values(errors).forEach((message) => { %>
+      <li><%= message %></li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<form action="/calculate" method="POST" id="attendance-form">
+  <div class="form-field">
+    <label for="totalSessions">Total sessions</label>
+    <input id="totalSessions" name="totalSessions" type="number" min="1" step="1" required inputmode="numeric" value="<%= values.totalSessions ?? '' %>">
+  </div>
+  <div class="form-field">
+    <label for="attendedSessions">Attended sessions</label>
+    <input id="attendedSessions" name="attendedSessions" type="number" min="0" step="1" required inputmode="numeric" value="<%= values.attendedSessions ?? '' %>">
+  </div>
+  <div class="form-field">
+    <label for="excusedAbsences">Excused absences</label>
+    <input id="excusedAbsences" name="excusedAbsences" type="number" min="0" step="1" required inputmode="numeric" value="<%= values.excusedAbsences ?? '' %>">
+  </div>
+  <button class="button" type="submit">Calculate</button>
+</form>
+
+<p class="note">Minimum attendance is 70%. Excused absences are excluded from the calculation.</p>
+
+<% if (result) { %>
+  <p class="result-number"><%= result.attendancePercentage.toFixed(2) %>%</p>
+  <p class="result-status">
+    Status:
+    <strong class="<%= result.status === 'eligible' ? 'status-eligible' : result.status === 'at risk' ? 'status-at-risk' : 'status-not-eligible' %>"><%= result.status === 'at risk' ? 'At risk' : result.status === 'not eligible' ? 'Not eligible' : 'Eligible' %></strong>
+  </p>
+  <dl class="details">
+    <div><dt>Total sessions</dt><dd><%= values.totalSessions %></dd></div>
+    <div><dt>Attended sessions</dt><dd><%= values.attendedSessions %></dd></div>
+    <div><dt>Excused absences</dt><dd><%= values.excusedAbsences %></dd></div>
+    <div><dt>Sessions you can still miss</dt><dd><%= result.moreSessionsCanMiss %></dd></div>
+  </dl>
+<% } %>
+
+<script>
+  const totalInput = document.querySelector("#totalSessions");
+  const attendedInput = document.querySelector("#attendedSessions");
+  const excusedInput = document.querySelector("#excusedAbsences");
+  const form = document.querySelector("#attendance-form");
+
+  function updateLimits() {
+    const total = Number(totalInput.value);
+    const attended = Number(attendedInput.value);
+
+    if (totalInput.value !== "" && Number.isInteger(total) && total >= 1) {
+      attendedInput.max = String(total);
+      if (attendedInput.value !== "" && Number.isInteger(attended)) {
+        excusedInput.max = String(Math.max(0, Math.min(total - attended, total - 1)));
+      } else {
+        excusedInput.removeAttribute("max");
+      }
+    } else {
+      attendedInput.removeAttribute("max");
+      excusedInput.removeAttribute("max");
+    }
+  }
+
+  totalInput.addEventListener("input", updateLimits);
+  attendedInput.addEventListener("input", updateLimits);
+
+  form.addEventListener("submit", (event) => {
+    updateLimits();
+    const total = Number(totalInput.value);
+    const attended = Number(attendedInput.value);
+
+    attendedInput.setCustomValidity(
+      attendedInput.value !== "" && attended > total
+        ? "Attended sessions cannot exceed total sessions."
+        : ""
+    );
+
+    excusedInput.setCustomValidity(
+      excusedInput.value !== "" && attended + Number(excusedInput.value) > total
+        ? "Attended sessions and excused absences cannot exceed total sessions."
+        : ""
+    );
+
+    if (!form.checkValidity()) {
+      event.preventDefault();
+      form.reportValidity();
+    }
+  });
+
+  [totalInput, attendedInput, excusedInput].forEach((input) => {
+    input.addEventListener("input", () => input.setCustomValidity(""));
+  });
+</script>
+<%- include('partials/footer') %>
