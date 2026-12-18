@@ -215,9 +215,23 @@ The attendance calculator from A1 remains part of the application.
 
 ## Screenshots
 
-A1 screenshots are available in the `screenshots` folder:
+## Screenshots
 
-- `form.png`
-- `result.png`
-- `validation-400.png`
-- `api-postman.png`
+### A1 — Attendance Calculator
+![Attendance form](screenshots/form.png)
+![Calculation result](screenshots/result.png)
+![Validation error](screenshots/validation-400.png)
+![A1 API](screenshots/api-postman.png)
+
+### A2 — Student Clubs
+![Club list](screenshots/clubs.png)
+![Create club](screenshots/club-form.png)
+![Club details](screenshots/club-details.png)
+![Edit club](screenshots/club-edit.png)
+![Club validation](screenshots/club-validation.png)
+
+### A2 — JSON API
+![Clubs API](screenshots/api-clubs-postman.png)
+![Club search](screenshots/api-search-postman.png)
+![Club details API](screenshots/api-club-details.png)
+![API not found](screenshots/api-404.png)
