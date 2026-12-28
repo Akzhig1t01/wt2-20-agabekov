@@ -1,0 +1,480 @@
+{
+  "info": {
+    "name": "Variant 20 - Student Clubs A3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List clubs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/clubs?limit=10"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json().data).to.be.an(\"array\"); pm.expect(pm.response.json().meta).to.have.property(\"total\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create club",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/clubs",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{testClubName}}\",\n  \"category\": \"Science\",\n  \"description\": \"A club created by the Postman collection.\",\n  \"meetingDay\": \"Monday\",\n  \"room\": \"T1\",\n  \"maxMembers\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json()).to.have.property(\"id\"); });",
+              "pm.collectionVariables.set(\"clubId\", pm.response.json().id);"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"testClubName\", \"Postman Club \" + Date.now());"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Club details",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/clubs/{{clubId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json().memberships).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update club",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/clubs/{{clubId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{testClubName}}\",\n  \"category\": \"Science\",\n  \"description\": \"A club created by the Postman collection.\",\n  \"meetingDay\": \"Monday\",\n  \"room\": \"T2\",\n  \"maxMembers\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json()).to.be.an(\"object\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json()).to.be.an(\"array\"); });",
+              "pm.collectionVariables.set(\"studentId\", pm.response.json()[0].id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Add membership",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/clubs/{{clubId}}/memberships",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": \"{{studentId}}\",\n  \"role\": \"member\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json()).to.have.property(\"id\"); });",
+              "pm.collectionVariables.set(\"membershipId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Memberships",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/clubs/{{clubId}}/memberships"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Report",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reports/club-memberships"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Holiday calendar",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/external/nager-date?year=2026"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enriched club",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/clubs/{{clubId}}?include=external"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json().nextMeeting).to.have.property(\"date\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "400 invalid body",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/clubs",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json()).to.be.an(\"object\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "400 invalid UUID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/clubs/not-a-uuid"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json()).to.be.an(\"object\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "404 missing club",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/clubs/00000000-0000-4000-8000-000000000000"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json()).to.be.an(\"object\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "409 duplicate club",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/clubs",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{testClubName}}\",\n  \"category\": \"Science\",\n  \"description\": \"A club created by the Postman collection.\",\n  \"meetingDay\": \"Monday\",\n  \"room\": \"T1\",\n  \"maxMembers\": 5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json()).to.be.an(\"object\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "409 duplicate membership",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/clubs/{{clubId}}/memberships",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": \"{{studentId}}\",\n  \"role\": \"member\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json()).to.be.an(\"object\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "409 delete referenced club",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/clubs/{{clubId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 409\", () => pm.response.to.have.status(409));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json()).to.be.an(\"object\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Remove membership",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/clubs/{{clubId}}/memberships/{{membershipId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.text()).to.equal(\"\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete club",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/clubs/{{clubId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.text()).to.equal(\"\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "502 upstream unavailable",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/external/nager-date?year=2026"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 502\", () => pm.response.to.have.status(502));",
+              "pm.test(\"Response shape\", () => { pm.expect(pm.response.json()).to.be.an(\"object\"); });"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.environment.get(\"upstreamFailureMode\") !== \"true\") pm.execution.skipRequest();"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
