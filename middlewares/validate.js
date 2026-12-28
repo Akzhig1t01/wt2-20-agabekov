@@ -70,7 +70,7 @@ module.exports = (schema) => (req, res, next) => {
   const errors = {};
 
   for (const [field, rules] of Object.entries(schema)) {
-    const error = validateField(req.body[field], rules);
+    const error = validateField((req.body || {})[field], rules);
 
     if (error) errors[field] = error;
   }

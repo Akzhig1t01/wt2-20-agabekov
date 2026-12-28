@@ -1,15 +1,22 @@
 const app = require('./app');
-const { initializeHistory } = require('./lib/storage');
+const pool = require('./db/pool');
 
-const PORT = Number(process.env.PORT) || 3000;
+const port = process.env.PORT || 3000;
+const server = app.listen(port, () => console.log(`Server running at http://localhost:${port}`));
 
-initializeHistory()
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log(`Server running at http://localhost:${PORT}`);
-    });
-  })
-  .catch((error) => {
-    console.error('Could not start the server:', error);
-    process.exitCode = 1;
+let closing = false;
+function shutdown() {
+  if (closing) return;
+  closing = true;
+  server.close(async () => {
+    try {
+      await pool.end();
+    } catch (error) {
+      console.error('Could not close database pool:', error);
+      process.exitCode = 1;
+    }
   });
+}
+
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);
