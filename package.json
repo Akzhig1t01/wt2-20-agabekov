@@ -1,21 +1,23 @@
 {
   "name": "wt2-20-agabekov",
-  "version": "2.0.1",
-  "description": "Student Clubs and Attendance - Web Technologies 2 A2",
+  "version": "3.0.0",
+  "description": "Student Clubs and Attendance - Web Technologies 2 A3",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
-    "test": "node --test"
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "test": "node --env-file-if-exists=.env --test",
+    "db:setup": "node --env-file-if-exists=.env db/setup.js"
   },
   "dependencies": {
     "ejs": "^3.1.10",
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "supertest": "^7.1.4"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.16"
   }
 }
