@@ -311,25 +311,26 @@ For the 502 test, start a second server with `NAGER_DATE_BASE_URL=http://127.0.0
 
 ## Screenshots
 
-### A1 — Attendance Calculator
-![Attendance form](screenshots/form.png)
-![Calculation result](screenshots/result.png)
-![Validation error](screenshots/validation-400.png)
-![A1 API](screenshots/api-postman.png)
+### A3 — Student Clubs
 
-### A2 — Student Clubs
-![Club list](screenshots/clubs.png)
-![Create club](screenshots/club-form.png)
-![Club details](screenshots/club-details.png)
-![Edit club](screenshots/club-edit.png)
-![Club validation](screenshots/club-validation.png)
+Club list served by Express with PostgreSQL data.
 
-### A2 — JSON API
-![Clubs API](screenshots/api-clubs-postman.png)
-![Club search](screenshots/api-search-postman.png)
-![Club details API](screenshots/api-club-details.png)
-![API not found](screenshots/api-404.png)
+![Club list](screenshots/a3-site-clubs.png)
 
-### A3 — PostgreSQL and External API
-![Club API](screenshots/a3-clubs-api.png)
-![Membership report](screenshots/a3-report.png)
+Club details and editing options.
+
+![Club details](screenshots/a3-site-details.png)
+
+New club form.
+
+![Club form](screenshots/a3-site-form.png)
+
+Attendance calculator retained from A1.
+
+![Calculator](screenshots/a3-site-calculator.png)
+
+### A3 — Postman collection
+
+Newman run of the Postman collection, with 18 requests and 36 passing assertions.
+
+![Newman report](screenshots/a3-postman-run.png)
