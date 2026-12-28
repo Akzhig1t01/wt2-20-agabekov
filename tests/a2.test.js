@@ -14,15 +14,15 @@ test('home page loads', async () => {
 test('club list is available as JSON', async () => {
   const response = await request(app).get('/api/clubs');
   assert.equal(response.status, 200);
-  assert.ok(Array.isArray(response.body));
-  assert.ok(response.body.length >= 8);
-  assert.ok(response.body.every((club) => Number.isInteger(club.maxMembers)));
+  assert.ok(Array.isArray(response.body.data));
+  assert.ok(response.body.data.length >= 8);
+  assert.ok(response.body.data.every((club) => Number.isInteger(club.maxMembers)));
 });
 
 test('club search returns matching results', async () => {
   const response = await request(app).get('/api/clubs?q=programming');
   assert.equal(response.status, 200);
-  assert.ok(response.body.some((club) => club.name === 'Programming Club'));
+  assert.ok(response.body.data.some((club) => club.name === 'Programming Club'));
 });
 
 test('invalid sort field returns 400', async () => {
@@ -32,7 +32,7 @@ test('invalid sort field returns 400', async () => {
 });
 
 test('unknown club returns JSON 404', async () => {
-  const response = await request(app).get('/api/clubs/not-a-real-id');
+  const response = await request(app).get('/api/clubs/00000000-0000-4000-8000-000000000000');
   assert.equal(response.status, 404);
   assert.equal(response.body.error, 'NotFound');
 });
